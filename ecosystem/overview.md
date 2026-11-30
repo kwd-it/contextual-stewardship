@@ -4,7 +4,7 @@ Verified against the repositories on 2026-10-10. Anything marked *assumption* wa
 
 ## Roles
 
-**ContextualWP** (WordPress plugin, PHP, v1.3.7) is the foundation. It exposes a site's structure and content as machine-readable context: an MCP-style manifest, paginated context listing and retrieval, a schema endpoint with an interpretation layer, and editor-safe ACF field metadata. It also hosts the sector pack registry that lets other plugins extend that context without forking core. Its AI-assisted admin tools (provider settings, `/generate_context`, global chat, ACF AskAI) are optional and secondary; they are the only place in the ecosystem that calls AI providers.
+**ContextualWP** (WordPress plugin, PHP, v1.3.8) is the foundation. It exposes a site's structure and content as machine-readable context: an MCP-style manifest, paginated context listing and retrieval, a schema endpoint with an interpretation layer, and editor-safe ACF field metadata. It also hosts the sector pack registry that lets other plugins extend that context without forking core. Its AI-assisted admin tools (provider settings, `/generate_context`, global chat, ACF AskAI) are optional and secondary; they are the only place in the ecosystem that calls AI providers.
 
 **ContextualWP Housebuilder Pack** (WordPress plugin, PHP, v0.4.8) is the first sector pack and the public reference for how packs work. It registers with core, infers housebuilder structure (developments, plots, house types) from a site's existing post types and taxonomies without registering any of its own, adds relationship hints and interpretation blocks to core's endpoints, and serves a single authenticated plots feed with asset-completeness signals.
 

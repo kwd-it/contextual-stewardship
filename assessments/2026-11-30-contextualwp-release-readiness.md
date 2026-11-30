@@ -39,3 +39,15 @@ Last release: v1.3.7 (tag on 2026-10-14). `contextwp.php` and `composer.json` bo
 - All changes since v1.3.7 were revalidated on `main`: PHPUnit passes on PHP 8.3 and 8.4 (150 tests; the skips and deprecations existed before), `php -l` passes on every changed PHP file, and `composer validate` passes. No material release-readiness issue was found.
 - The release commit is prepared in [contextualwp #14](https://github.com/kwd-it/contextualwp/pull/14) (Codex review: no material findings). It is neither merged nor tagged.
 - **Blocked:** the live Mistral and Claude tests could not be run. The session had no authorised API key and no test WordPress site, and enumerating the password manager was refused by the session's permission controls. Under the owner's condition, v1.3.8 is not published until these tests pass. The owner can run them, or provide a test site or key access for the steward, as described under "Owner actions before release" above (steps 2 and 3).
+
+## Released: v1.3.8 (2026-11-30)
+
+- **Credentials:** no Anthropic or Mistral API credential exists in the owner's password manager. The owner then recorded D-021: ContextualWP is internal, the Anthropic and Mistral integrations are unused, and the owner accepts releasing without live validation of them. **Their live API compatibility in v1.3.8 is unverified**; they are covered by the PHPUnit regression suite only (`ClaudeProviderTest`, `ClaudeRetiredModelTest`, `MistralProviderTest`, `ModelCatalogTest`).
+- **OpenAI live validation:** passed on 2026-11-30. The test ran through the real `/contextualwp/v1/generate_context` endpoint on a throwaway local WordPress 7.1.5 site (SQLite) with the release candidate `0a1491a` active, using an existing OpenAI key the owner chose. All three requests returned HTTP 200 with a text answer grounded in the test post, in under 5.1 seconds:
+  - Saved `gpt-5.5` with smart selection off: sent `gpt-5.5`.
+  - Smart selection, short prompt: sent `gpt-6-luna`, with 0 reasoning tokens, so `reasoning.effort: none` took effect.
+  - Smart selection, long prompt: sent `gpt-5.4-mini`.
+  - The large tier is the same `gpt-5.5` already tested directly.
+  - The steward-owned smoke-test OpenAI key was rejected by OpenAI as invalid and needs replacing.
+- **Release:** [contextualwp #14](https://github.com/kwd-it/contextualwp/pull/14) was merged at its reviewed head with CI green, as `d9feff3`. Tag `v1.3.8` was pushed on `main` at `d9feff3`. The test site was removed, and no key was written to disk or logged.
+- **Not done (outside scope):** deploying to individual websites.
