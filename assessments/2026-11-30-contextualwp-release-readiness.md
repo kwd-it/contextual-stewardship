@@ -4,7 +4,7 @@ Read-only assessment of what the next ContextualWP release would contain and wha
 
 ## Why now
 
-Anthropic retires `claude-sonnet-4-5` today (2026-11-30) and `claude-opus-4-5` on 2027-01-22. Retired models return a 404 error (Anthropic model deprecations page, checked 2026-11-30). Sites with either ID saved get failed AI requests until they run a release containing [contextualwp #13](https://github.com/kwd-it/contextualwp/pull/13) (D-020). The earlier target of 2027-01-30, set for the Mistral retirement of 2027-04-30 (issue #8), is therefore brought forward to as soon as #13 is merged.
+Anthropic retires `claude-sonnet-4-5` today (2026-11-30) and `claude-opus-4-5` on 2027-01-22. Retired models return a 404 error (Anthropic model deprecations page, checked 2026-11-30). From each ID's retirement date, any request a site sends with that saved ID fails (this affects sites with smart selection turned off; with it on, the default, Claude requests always use the current tier models). This continues until the site runs a release containing [contextualwp #13](https://github.com/kwd-it/contextualwp/pull/13) (D-020). The earlier target of 2027-01-30, set for the Mistral retirement of 2027-04-30 (issue #8), is therefore brought forward to as soon as #13 is merged.
 
 ## Unreleased changes
 
