@@ -32,3 +32,10 @@ Last release: v1.3.7 (tag on 2026-10-14). `contextwp.php` and `composer.json` bo
 3. **Live Claude test** (needs the owner's Anthropic API key). On a site with `claude-sonnet-4-5` saved, run one editor chat and confirm that an answer comes back and the response reports `claude-sonnet-4-6`.
 4. Approve and make the release (version bump, changelog heading, tag on `main`), then deploy to sites by hand.
 5. Sites with smart selection off and a deprecated Mistral model saved still need to select a current model before 2027-04-30 (issue #8). Claude needs no equivalent step after #13.
+
+## Update later on 2026-11-30
+
+- The owner approved merging #13 and publishing v1.3.8, on condition that release validation succeeds. #13 was merged at its reviewed head as `8a1a58f`, and CI is green on `main`.
+- All changes since v1.3.7 were revalidated on `main`: PHPUnit passes on PHP 8.3 and 8.4 (150 tests; the skips and deprecations existed before), `php -l` passes on every changed PHP file, and `composer validate` passes. No material release-readiness issue was found.
+- The release commit is prepared in [contextualwp #14](https://github.com/kwd-it/contextualwp/pull/14) (Codex review: no material findings). It is neither merged nor tagged.
+- **Blocked:** the live Mistral and Claude tests could not be run. The session had no authorised API key and no test WordPress site, and enumerating the password manager was refused by the session's permission controls. Under the owner's condition, v1.3.8 is not published until these tests pass. The owner can run them, or provide a test site or key access for the steward, as described under "Owner actions before release" above (steps 2 and 3).
