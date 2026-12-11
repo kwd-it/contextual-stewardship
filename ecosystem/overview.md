@@ -8,7 +8,7 @@ Verified against the repositories on 2026-10-10. Anything marked *assumption* wa
 
 **ContextualWP Housebuilder Pack** (WordPress plugin, PHP, v0.4.8) is the first sector pack and the public reference for how packs work. It registers with core, infers housebuilder structure (developments, plots, house types) from a site's existing post types and taxonomies without registering any of its own, adds relationship hints and interpretation blocks to core's endpoints, and serves a single authenticated plots feed with asset-completeness signals.
 
-**Contextual Console** (Laravel 13 application, PHP, v1.2.1) is the operator-facing monitor. It pulls plot datasets from HTTP JSON sources (in practice the Pack's plots feed), snapshots them daily, detects changes and inconsistencies, raises issues with severities and statuses, and emails a daily summary. It is a single installation with many monitored sources and admin/operator users; it is not multi-tenant.
+**Contextual Console** (Laravel 13 application, PHP, v1.3.0) is the operator-facing monitor. It pulls plot datasets from HTTP JSON sources (in practice the Pack's plots feed), snapshots them daily, detects changes and inconsistencies, raises issues with severities and statuses, and emails a daily summary. It is a single installation with many monitored sources and admin/operator users; it is not multi-tenant.
 
 ## Data flow
 
@@ -44,7 +44,7 @@ One UK housebuilder website runs all three in production. It is the source of mo
 
 The Console's Cursor rules remain its expressed conventions; its `CLAUDE.md` points back to them and records the landing rule as the authorisation they require.
 
-The pull requests implementing D-008 to D-010 ([contextualwp #1](https://github.com/kwd-it/contextualwp/pull/1), [contextualwp-housebuilder-pack #1](https://github.com/kwd-it/contextualwp-housebuilder-pack/pull/1), [contextual-console #1](https://github.com/kwd-it/contextual-console/pull/1)) were merged on 2026-10-10 under the product owner's explicit authorisation for those pull requests. ContextualWP released them, together with the first autonomous maintenance batch, as v1.3.6 on 2026-10-10. The Housebuilder Pack and Console changes are not yet released; their latest tags are still v0.4.8 and v1.2.1.
+The pull requests implementing D-008 to D-010 ([contextualwp #1](https://github.com/kwd-it/contextualwp/pull/1), [contextualwp-housebuilder-pack #1](https://github.com/kwd-it/contextualwp-housebuilder-pack/pull/1), [contextual-console #1](https://github.com/kwd-it/contextual-console/pull/1)) were merged on 2026-10-10 under the product owner's explicit authorisation for those pull requests. ContextualWP released them, together with the first autonomous maintenance batch, as v1.3.6 on 2026-10-10. The Console changes were released in v1.3.0 on 2026-12-11 (see `assessments/2026-12-11-console-v1-3-0-release.md`); the Housebuilder Pack's release status is recorded in `compatibility.md`.
 
 ## Development history
 
