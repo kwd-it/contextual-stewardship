@@ -67,7 +67,7 @@ Two observations about WordPress 7.2 itself, neither of which needs plugin chang
   - README and the `CLAUDE.md` platform line state the same value;
   - a changelog entry is added under `Unreleased`.
 
-  `Requires at least: 6.4`, `Requires PHP`, the version and the constants are unchanged. `composer test` passes (83 tests, 177 assertions, PHP 8.3), and the Codex review found no material findings. The merge is the owner's, because the change touches the plugin header and an instruction file and so falls outside D-016. The new value is published by the next Pack release.
+  `Requires at least: 6.4`, `Requires PHP`, the version and the constants are unchanged. `composer test` passes (83 tests, 177 assertions, PHP 8.3), and the Codex review found no material findings. The merge was the owner's, because the change touches the plugin header and an instruction file and so falls outside D-016. **Update, later on 2026-12-14:** the owner authorised the merge. After re-checking the reviewed head `e87220d`, both PHPUnit checks and a clean merge state, the steward merged it by rebase with the SHA pinned, as `b8affd2` on `main`. No version bump, tag or release was made, so the new value is published by the next Pack release.
 - **ContextualWP:** no change. Its no-WordPress-headers policy stands (D-022).
 - **`ecosystem/compatibility.md`:** updated in the same change as this record.
 
