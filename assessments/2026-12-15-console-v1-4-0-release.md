@@ -80,7 +80,7 @@ No source configuration, authentication, subscribers, schedules, backups or serv
   6. Run a full inspection.
 
   The first forced inspection was correctly recorded as incomplete, and nothing was concluded from it. A server timing setting was adjusted, as the documentation now describes, and later inspections completed.
-- **Tag manager:** the structured data the site adds through its tag manager was observed without analytics pollution, consent manipulation or weakened browser restrictions.
+- **Script-added structured data:** the structured data the site adds with scripts was observed without analytics pollution, consent manipulation or weakened browser restrictions.
 - **First full inspection:** every configured page rendered.
   - 46 checks: 38 passed, 4 failed and 4 inconclusive.
   - All starting price checks passed.
@@ -88,12 +88,12 @@ No source configuration, authentication, subscribers, schedules, backups or serv
   - Two pages without a structured data entity are recorded as coverage gaps rather than mismatches.
   - Baselines were established for the 42 conclusive checks.
 - **Resources:**
-  - a full run took under 8 minutes, inside the 15-minute ceiling and well before the 06:30 digest;
+  - a full run took under 8 minutes, inside the 15-minute ceiling and well before the digest;
   - the combined peak memory was about 300 MB;
   - no out-of-memory kill occurred, and the web application kept answering during runs;
   - this is adequate for one site, and enrolling more should be re-measured first.
 - **Schedule and digest:**
-  - the 06:10 inspection is listed alongside the unchanged 06:00 ingest, 06:30 digest and 06:45 backup;
+  - the inspection is scheduled at its documented default time, after the ingest and before the digest, and the existing ingest, digest and backup schedules are unchanged;
   - the digest has no website section while the site is in observation mode, and no email was sent;
   - the other monitored site is not enrolled, and plot monitoring of both sites is unchanged.
 
