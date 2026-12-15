@@ -8,7 +8,7 @@ Release, deployment and commissioning record. On 2026-12-15 the product owner ex
 - install the browser runtime on the production server;
 - commission read-only website integrity monitoring of one housebuilder site in observation mode.
 
-The authorisation does not change the authority model: merging feature work, tagging, releasing, deploying and enabling monitoring on a site remain HUMAN AUTHORITY, and switching a site to report mode was explicitly excluded. Client names, hostnames and site configuration are deliberately not recorded here; the reference site is a UK housebuilder website.
+The authorisation does not change the authority model: merging feature work, tagging, releasing, deploying and enabling monitoring on a site remain HUMAN AUTHORITY, and switching a site to report mode was explicitly excluded. Client names, hostnames, server details and site configuration are deliberately not recorded here; the reference site is a UK housebuilder website.
 
 ## Versions
 
@@ -63,71 +63,39 @@ No source configuration, authentication, subscribers, schedules, backups or serv
 
 ## Browser runtime
 
-- **Capacity checked first:** Ubuntu 24.04, 1 vCPU, about 450 MB of RAM, 1 GB of swap and about 4 GB of free disk; unprivileged user namespaces are restricted by AppArmor.
-- **Installed:**
-  - Node.js 22 for the application user only, from the official archive with its published SHA-256 checked, and referenced by absolute path;
-  - `playwright-core` 1.66.0 through `npm install --omit=dev`;
-  - the matching Chromium headless shell.
-- **Root changes:** the owner ran a reviewed root script that:
-  - installed only the nine missing shared libraries, with no service restarts;
-  - copied the browser into a root-owned directory that the application user cannot modify;
-  - added an AppArmor profile that allows user namespaces for that exact binary only.
-
-  The system-wide restriction stays on.
-- **Sandbox verified:** the doctor passes under the application user. The browser's renderer and zygote processes were confirmed to run in their own user and PID namespaces, and no `--no-sandbox` flag was used. No host security protection was disabled.
-- **Documentation follow-up:** the runtime notes learned here are documented in [contextual-console #11](https://github.com/kwd-it/contextual-console/pull/11). That pull request is documentation only.
+- Server capacity and compatibility were checked before installation.
+- The runtime was installed as `docs/WEBSITE-INTEGRITY.md` describes. Node.js and `playwright-core` 1.66.0 are installed for the application user only, and the Node.js archive was checked against its published checksum. The owner ran a reviewed root script for the few steps that need root; it did not restart any service.
+- **Sandbox verified:** the doctor passes under the application user. The browser's renderer processes run in their own namespaces, and no `--no-sandbox` flag was used. No host security protection was disabled or weakened.
+- The generic runtime lessons are documented in [contextual-console #11](https://github.com/kwd-it/contextual-console/pull/11), a documentation-only pull request.
 
 ## Commissioning, in observation mode
 
-**Configuration.** The private configuration lives only on the server, outside any repository. It was prepared from the live pages, the site's tag manager container and the existing plots feed. It covers the eight published development pages:
+- **Private configuration:** the site's configuration was prepared from the live site and the existing plots feed. It is kept only on the server, outside any repository.
+- **Activation sequence**, as documented:
+  1. Validate and store the configuration with the monitor disabled.
+  2. Turn on the global switch.
+  3. Run a forced single-page inspection.
+  4. Review the evidence.
+  5. Enable the monitor in observation mode.
+  6. Run a full inspection.
 
-- six selling developments, each mapped to its feed development;
-- two coming-soon developments, expected to show no price.
-
-Two feed developments have no published page and were not enrolled. No address roles or exceptions were configured, because nothing showed that the differing addresses are legitimate sales-office addresses.
-
-**Tag manager behaviour.** It was observed without analytics pollution, consent manipulation or weakened browser restrictions:
-
-- the container loads and injects the development structured data before any consent interaction, and the consent banner was never touched;
-- analytics, advertising and conversion requests, and all non-GET requests, were blocked by the existing safeguards.
-
-The site's separate structured pricing automation had gone live that day, and the rendered structured data now carried a starting price for every selling development.
-
-**Activation sequence.**
-
-1. Validate and store the configuration with the monitor disabled.
-2. Turn on the global switch; the scheduled command reported no enabled monitors.
-3. Run a forced single-development inspection.
-4. Review the evidence.
-5. Enable the monitor, still in observation mode.
-6. Run a full inspection.
-
-**Configuration adjustments from the evidence.**
-
-- The first forced inspection was correctly recorded as incomplete (nothing concluded), because the page did not stop loading within the default 10-second settle timeout on this single-CPU server. The timeout was raised to 25 seconds in the server environment.
-- The selectors were scoped to the page header.
-
-**First full inspection.**
-
-- All 8 pages rendered and settled, and 4 pages were rechecked.
-- Checks: 38 passed, 4 failed and 4 inconclusive.
-- Starting prices: in structured data and on the page, they matched the lowest available plot price for all six selling developments. The historical price discrepancies were no longer present.
-- Postcodes: two developments still show a structured data postcode that differs from the postcode on the page. They are recorded as warnings for review.
-- Missing entities: the two coming-soon developments have no structured data entity, so their price and postcode checks are inconclusive. This is recorded as a coverage gap, not as a mismatch.
-- Baselines: established for all 42 conclusive checks.
-
-**Resources.**
-
-- A full run with rechecks took about 7.6 minutes, well inside the 15-minute ceiling. It ends long before the 06:30 digest.
-- Peak proportional memory: browser about 220 MB, Node.js about 120 MB, PHP about 55 MB, about 290 MB combined. Swap absorbed the shortfall, with at least about 105 MB of memory still available.
-- No out-of-memory kill occurred, and the web application kept answering during runs.
-- This is adequate for one site; enrolling more sites or more pages should be re-measured first.
-
-**Schedule and digest.**
-
-- The 06:10 inspection is listed alongside the unchanged 06:00 ingest, 06:30 digest and 06:45 backup.
-- The digest has no website section, because the site is in observation mode. No email was sent.
-- The second monitored site is not enrolled, and plot monitoring of both sites is unchanged.
+  The first forced inspection was correctly recorded as incomplete, and nothing was concluded from it. A server timing setting was adjusted, as the documentation now describes, and later inspections completed.
+- **Tag manager:** the structured data the site adds through its tag manager was observed without analytics pollution, consent manipulation or weakened browser restrictions.
+- **First full inspection:** every configured page rendered.
+  - 46 checks: 38 passed, 4 failed and 4 inconclusive.
+  - All starting price checks passed.
+  - Two postcode differences between structured data and the page are recorded as warnings for review.
+  - Two pages without a structured data entity are recorded as coverage gaps rather than mismatches.
+  - Baselines were established for the 42 conclusive checks.
+- **Resources:**
+  - a full run took under 8 minutes, inside the 15-minute ceiling and well before the 06:30 digest;
+  - the combined peak memory was about 300 MB;
+  - no out-of-memory kill occurred, and the web application kept answering during runs;
+  - this is adequate for one site, and enrolling more should be re-measured first.
+- **Schedule and digest:**
+  - the 06:10 inspection is listed alongside the unchanged 06:00 ingest, 06:30 digest and 06:45 backup;
+  - the digest has no website section while the site is in observation mode, and no email was sent;
+  - the other monitored site is not enrolled, and plot monitoring of both sites is unchanged.
 
 ## Follow-up
 
