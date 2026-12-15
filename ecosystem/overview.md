@@ -8,7 +8,7 @@ Verified against the repositories on 2026-10-10. Anything marked *assumption* wa
 
 **ContextualWP Housebuilder Pack** (WordPress plugin, PHP, v0.4.8) is the first sector pack and the public reference for how packs work. It registers with core, infers housebuilder structure (developments, plots, house types) from a site's existing post types and taxonomies without registering any of its own, adds relationship hints and interpretation blocks to core's endpoints, and serves a single authenticated plots feed with asset-completeness signals.
 
-**Contextual Console** (Laravel 13 application, PHP, v1.3.0) is the operator-facing monitor. It pulls plot datasets from HTTP JSON sources (in practice the Pack's plots feed), snapshots them daily, detects changes and inconsistencies, raises issues with severities and statuses, and emails a daily summary. It is a single installation with many monitored sources and admin/operator users; it is not multi-tenant.
+**Contextual Console** (Laravel 13 application, PHP, v1.4.0) is the operator-facing monitor. It pulls plot datasets from HTTP JSON sources (in practice the Pack's plots feed), snapshots them daily, detects changes and inconsistencies, raises issues with severities and statuses, and emails a daily summary. Since v1.4.0 it can also inspect a source's published development pages in a sandboxed headless browser and compare their structured data with the visible page and the plots feed (website integrity monitoring, D-023; disabled by default and opted in per source). It is a single installation with many monitored sources and admin/operator users; it is not multi-tenant.
 
 ## Data flow
 
