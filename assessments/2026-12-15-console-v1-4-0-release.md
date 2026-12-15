@@ -38,7 +38,7 @@ The authorisation does not change the authority model: merging feature work, tag
 
 The steward ran the deployment under the owner's authorisation, following the product repository's `docs/DEPLOYMENT.md` sequence:
 
-1. **Before:** the production smoke test passed. The three daily schedules were listed. Both monitored sources had completed their 06:00 runs, and the row counts of the main tables were recorded.
+1. **Before:** the production smoke test passed. The three daily schedules were listed. Both monitored sources had completed their scheduled runs, and the row counts of the main tables were recorded.
 2. **Backups**, taken in maintenance mode before any change:
    - a consistent local database copy, which passes the SQLite integrity check;
    - the previous `vendor` directory, previous commit (`8a9ed1d`) and `composer.lock`;
